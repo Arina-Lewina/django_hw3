@@ -1,0 +1,11 @@
+<article class="employee-card">
+    <h3>
+        <a href="{% url 'employees:employee_detail' employee.pk %}">
+            {{ employee.last_name }} {{ employee.first_name }}
+        </a>
+    </h3>
+    <p class="skills">{{ employee.skills|default:"Навыки не указаны" }}</p>
+    <p class="muted">
+        {% if employee.workplace %}{{ employee.workplace }}{% else %}Без рабочего места{% endif %}
+    </p>
+</article>

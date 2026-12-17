@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Сотрудники{% endblock %}
+
+{% block content %}
+    <section>
+        <h1>Список сотрудников</h1>
+        <div class="card-grid">
+            {% for employee in employees %}
+                {% include "employees/includes/employee_card.html" %}
+            {% empty %}
+                <p class="muted">Сотрудников пока нет.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Главная{% endblock %}
+
+{% block content %}
+    <section class="intro">
+        <h1>Сотрудники компании</h1>
+        <p>Учебный проект на Django: каталог сотрудников компании.
+            На главной странице собрано описание проекта и карточки
+            сотрудников. Клик по карточке открывает её подробную
+            страницу — она доступна после входа.</p>
+    </section>
+
+    <section>
+        <h2>Наши сотрудники</h2>
+        <div class="card-grid">
+            {% for employee in employees %}
+                {% include "employees/includes/employee_card.html" %}
+            {% empty %}
+                <p class="muted">Сотрудников пока нет.
+                    Добавьте их в <a href="/admin/">админке</a>
+                    или командой <code>python manage.py seed_demo</code>.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}
